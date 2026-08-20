@@ -2,14 +2,10 @@
 {
     partial class ReportIssuesForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
+      
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
+       
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
@@ -22,146 +18,140 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
+
         private void InitializeComponent()
         {
-            label1 = new Label();
-            textBox1 = new TextBox();
-            label2 = new Label();
-            comboBox1 = new ComboBox();
-            label3 = new Label();
-            richTextBox1 = new RichTextBox();
-            button1 = new Button();
-            label4 = new Label();
-            button2 = new Button();
-            button3 = new Button();
+            lblLocation = new Label();
+            txtLocation = new TextBox();
+            lblCategory = new Label();
+            cmbCategory = new ComboBox();
+            lblDescription = new Label();
+            rtxtDescription = new RichTextBox();
+            btnBrowseMedia = new Button();
+            lblFilePath = new Label();
+            btnSubmit = new Button();
+            btnBack = new Button();
             SuspendLayout();
             // 
-            // label1
+            // lblLocation
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(12, 39);
-            label1.Name = "label1";
-            label1.Size = new Size(109, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Location / Address:";
+            lblLocation.AutoSize = true;
+            lblLocation.Location = new Point(12, 39);
+            lblLocation.Name = "lblLocation";
+            lblLocation.Size = new Size(109, 15);
+            lblLocation.TabIndex = 0;
+            lblLocation.Text = "Location / Address:";
             // 
-            // textBox1
+            // txtLocation
             // 
-            textBox1.Location = new Point(124, 31);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(228, 23);
-            textBox1.TabIndex = 1;
-            textBox1.TextChanged += textBox1_TextChanged;
+            txtLocation.Location = new Point(124, 31);
+            txtLocation.Name = "txtLocation";
+            txtLocation.Size = new Size(228, 23);
+            txtLocation.TabIndex = 1;
             // 
-            // label2
+            // lblCategory
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(12, 80);
-            label2.Name = "label2";
-            label2.Size = new Size(58, 15);
-            label2.TabIndex = 2;
-            label2.Text = "Category:";
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point(12, 80);
+            lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(58, 15);
+            lblCategory.TabIndex = 2;
+            lblCategory.Text = "Category:";
             // 
-            // comboBox1
+            // cmbCategory
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(124, 72);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(228, 23);
-            comboBox1.TabIndex = 3;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(124, 72);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(228, 23);
+            cmbCategory.TabIndex = 3;
             // 
-            // label3
+            // lblDescription
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(12, 126);
-            label3.Name = "label3";
-            label3.Size = new Size(73, 15);
-            label3.TabIndex = 4;
-            label3.Text = " Description:";
-            label3.Click += label3_Click;
+            lblDescription.AutoSize = true;
+            lblDescription.Location = new Point(12, 126);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new Size(73, 15);
+            lblDescription.TabIndex = 4;
+            lblDescription.Text = " Description:";
             // 
-            // richTextBox1
+            // rtxtDescription
             // 
-            richTextBox1.Location = new Point(124, 126);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(475, 96);
-            richTextBox1.TabIndex = 5;
-            richTextBox1.Text = "";
+            rtxtDescription.Location = new Point(124, 126);
+            rtxtDescription.Name = "rtxtDescription";
+            rtxtDescription.Size = new Size(475, 96);
+            rtxtDescription.TabIndex = 5;
+            rtxtDescription.Text = "";
             // 
-            // button1
+            // btnBrowseMedia
             // 
-            button1.Location = new Point(124, 237);
-            button1.Name = "button1";
-            button1.Size = new Size(228, 23);
-            button1.TabIndex = 6;
-            button1.Text = "Attach Image / Document";
-            button1.UseVisualStyleBackColor = true;
+            btnBrowseMedia.Location = new Point(124, 237);
+            btnBrowseMedia.Name = "btnBrowseMedia";
+            btnBrowseMedia.Size = new Size(228, 23);
+            btnBrowseMedia.TabIndex = 6;
+            btnBrowseMedia.Text = "Attach Image / Document";
+            btnBrowseMedia.UseVisualStyleBackColor = true;
             // 
-            // label4
+            // lblFilePath
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(12, 245);
-            label4.Name = "label4";
-            label4.Size = new Size(86, 15);
-            label4.TabIndex = 7;
-            label4.Text = " No file chosen";
+            lblFilePath.AutoSize = true;
+            lblFilePath.Location = new Point(12, 245);
+            lblFilePath.Name = "lblFilePath";
+            lblFilePath.Size = new Size(86, 15);
+            lblFilePath.TabIndex = 7;
+            lblFilePath.Text = " No file chosen";
             // 
-            // button2
+            // btnSubmit
             // 
-            button2.Location = new Point(124, 288);
-            button2.Name = "button2";
-            button2.Size = new Size(90, 23);
-            button2.TabIndex = 8;
-            button2.Text = "Submit Issue";
-            button2.UseVisualStyleBackColor = true;
+            btnSubmit.Location = new Point(124, 288);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.Size = new Size(90, 23);
+            btnSubmit.TabIndex = 8;
+            btnSubmit.Text = "Submit Issue";
+            btnSubmit.UseVisualStyleBackColor = true;
             // 
-            // button3
+            // btnBack
             // 
-            button3.Location = new Point(220, 288);
-            button3.Name = "button3";
-            button3.Size = new Size(132, 23);
-            button3.TabIndex = 9;
-            button3.Text = "Back to Main Menu";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            btnBack.Location = new Point(220, 288);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(132, 23);
+            btnBack.TabIndex = 9;
+            btnBack.Text = "Back to Main Menu";
+            btnBack.UseVisualStyleBackColor = true;
             // 
             // ReportIssuesForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             ClientSize = new Size(800, 450);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(label4);
-            Controls.Add(button1);
-            Controls.Add(richTextBox1);
-            Controls.Add(label3);
-            Controls.Add(comboBox1);
-            Controls.Add(label2);
-            Controls.Add(textBox1);
-            Controls.Add(label1);
+            Controls.Add(btnBack);
+            Controls.Add(btnSubmit);
+            Controls.Add(lblFilePath);
+            Controls.Add(btnBrowseMedia);
+            Controls.Add(rtxtDescription);
+            Controls.Add(lblDescription);
+            Controls.Add(cmbCategory);
+            Controls.Add(lblCategory);
+            Controls.Add(txtLocation);
+            Controls.Add(lblLocation);
             Name = "ReportIssuesForm";
-            Text = "ReportIssuesForm";
+            Text = "Municipal Services - Report an Issue";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private TextBox textBox1;
-        private Label label2;
-        private ComboBox comboBox1;
-        private Label label3;
-        private RichTextBox richTextBox1;
-        private Button button1;
-        private Label label4;
-        private Button button2;
-        private Button button3;
+        private Label lblLocation;
+        private TextBox txtLocation;
+        private Label lblCategory;
+        private ComboBox cmbCategory;
+        private Label lblDescription;
+        private RichTextBox rtxtDescription;
+        private Button btnBrowseMedia;
+        private Label lblFilePath;
+        private Button btnSubmit;
+        private Button btnBack;
     }
 }
