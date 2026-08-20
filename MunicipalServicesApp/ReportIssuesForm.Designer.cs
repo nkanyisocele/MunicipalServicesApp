@@ -31,6 +31,7 @@
             lblFilePath = new Label();
             btnSubmit = new Button();
             btnBack = new Button();
+            lstvRequests = new ListView();
             SuspendLayout();
             // 
             // lblLocation
@@ -91,6 +92,7 @@
             btnBrowseMedia.TabIndex = 6;
             btnBrowseMedia.Text = "Attach Image / Document";
             btnBrowseMedia.UseVisualStyleBackColor = true;
+            btnBrowseMedia.Click += btnBrowseMedia_Click;
             // 
             // lblFilePath
             // 
@@ -109,6 +111,7 @@
             btnSubmit.TabIndex = 8;
             btnSubmit.Text = "Submit Issue";
             btnSubmit.UseVisualStyleBackColor = true;
+            btnSubmit.Click += btnSubmit_Click;
             // 
             // btnBack
             // 
@@ -119,12 +122,21 @@
             btnBack.Text = "Back to Main Menu";
             btnBack.UseVisualStyleBackColor = true;
             // 
+            // lstvRequests
+            // 
+            lstvRequests.Location = new Point(375, 237);
+            lstvRequests.Name = "lstvRequests";
+            lstvRequests.Size = new Size(224, 97);
+            lstvRequests.TabIndex = 10;
+            lstvRequests.UseCompatibleStateImageBehavior = false;
+            // 
             // ReportIssuesForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(800, 450);
+            Controls.Add(lstvRequests);
             Controls.Add(btnBack);
             Controls.Add(btnSubmit);
             Controls.Add(lblFilePath);
@@ -137,6 +149,7 @@
             Controls.Add(lblLocation);
             Name = "ReportIssuesForm";
             Text = "Municipal Services - Report an Issue";
+            Load += ReportIssuesForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -153,5 +166,6 @@
         private Label lblFilePath;
         private Button btnSubmit;
         private Button btnBack;
+        private ListView lstvRequests;
     }
 }

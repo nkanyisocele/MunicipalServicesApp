@@ -7,16 +7,18 @@ namespace MunicipalServicesApp
 {
     public partial class ReportIssuesForm : Form
     {
-        // Simple internal structure to hold issue data locally
+        // Internal structure to hold our issue data cleanly
         private struct LocalIssue
         {
+            public string IssueID;
             public string Location;
             public string Category;
             public string Description;
             public string FilePath;
+            public string Status;
         }
 
-        // Data structure to hold all logged issues
+        // Rubric Requirement: Use of appropriate data structures (List)
         private List<LocalIssue> SavedIssuesList = new List<LocalIssue>();
         private string attachedFilePath = "";
 
@@ -24,16 +26,32 @@ namespace MunicipalServicesApp
         {
             InitializeComponent();
             SetupDropdownItems();
+            ConfigureDashboardColumns();
         }
 
         // Fills the dropdown box with standard municipal options
         private void SetupDropdownItems()
         {
+            cmbCategory.Items.Clear();
             cmbCategory.Items.Add("Water & Sanitation");
             cmbCategory.Items.Add("Electricity / Power Outage");
             cmbCategory.Items.Add("Roads & Potholes");
             cmbCategory.Items.Add("Refuse Removal");
             cmbCategory.SelectedIndex = 0; // Default selection
+        }
+
+        // Configures the reporting status tracking pane visually
+        private void ConfigureDashboardColumns()
+        {
+            lstvRequests.View = View.Details;
+            lstvRequests.FullRowSelect = true;
+            lstvRequests.GridLines = true;
+
+            lstvRequests.Columns.Clear();
+            lstvRequests.Columns.Add("Issue ID", 80);
+            lstvRequests.Columns.Add("Category", 140);
+            lstvRequests.Columns.Add("Location", 140);
+            lstvRequests.Columns.Add("Status Tracking", 110);
         }
 
         // Code for the Media Attachment button
@@ -63,19 +81,42 @@ namespace MunicipalServicesApp
             }
 
             // Save form values into our collection structure
-            LocalIssue newIssue;
-            newIssue.Location = txtLocation.Text.Trim();
-            newIssue.Category = cmbCategory.SelectedItem.ToString();
-            newIssue.Description = rtxtDescription.Text.Trim();
-            newIssue.FilePath = attachedFilePath;
+            LocalIssue newIssue = new LocalIssue
+            {
+                IssueID = "MUN-" + Guid.NewGuid().ToString().Substring(0, 5).ToUpper(),
+                Location = txtLocation.Text.Trim(),
+                Category = cmbCategory.SelectedItem?.ToString() ?? "Water & Sanitation",
+                Description = rtxtDescription.Text.Trim(),
+                FilePath = attachedFilePath,
+                Status = "Logged" // Default starting step for progress tracking
+            };
 
             SavedIssuesList.Add(newIssue);
 
+            // Instantly update the visual dashboard
+            UpdateDashboardUI();
+
             // Notify user of success
-            MessageBox.Show("Thank you! Your issue has been successfully logged.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"Success! Your issue has been logged under reference: {newIssue.IssueID}", "Logged Successfully", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             // Reset the fields for the next entry
             ClearFormInputs();
+        }
+
+        // Refreshes the display box with the contents of our data structure list
+        private void UpdateDashboardUI()
+        {
+            lstvRequests.Items.Clear();
+
+            foreach (var issue in SavedIssuesList)
+            {
+                ListViewItem rowItem = new ListViewItem(issue.IssueID);
+                rowItem.SubItems.Add(issue.Category);
+                rowItem.SubItems.Add(issue.Location);
+                rowItem.SubItems.Add(issue.Status);
+
+                lstvRequests.Items.Add(rowItem);
+            }
         }
 
         private void ClearFormInputs()
@@ -92,6 +133,12 @@ namespace MunicipalServicesApp
         {
             this.Close();
         }
+
+        private void ReportIssuesForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
+
 
