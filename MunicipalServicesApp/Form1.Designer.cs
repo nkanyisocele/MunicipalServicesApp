@@ -43,7 +43,6 @@
             lblTitle.Size = new Size(257, 26);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Municipal Services Portal";
-            lblTitle.Click += label1_Click;
             // 
             // btnReportIssues
             // 
@@ -63,6 +62,7 @@
             btnLocalEvents.TabIndex = 2;
             btnLocalEvents.Text = "Local Events And Announcements";
             btnLocalEvents.UseVisualStyleBackColor = true;
+            btnLocalEvents.Click += btnLocalEvents_Click;
             // 
             // btnServiceStatus
             // 
@@ -72,6 +72,7 @@
             btnServiceStatus.TabIndex = 3;
             btnServiceStatus.Text = "Check Service Status";
             btnServiceStatus.UseVisualStyleBackColor = true;
+            btnServiceStatus.Click += btnServiceStatus_Click;
             // 
             // Form1
             // 

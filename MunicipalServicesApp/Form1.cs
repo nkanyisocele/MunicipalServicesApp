@@ -1,3 +1,6 @@
+using System;
+using System.Windows.Forms;
+
 namespace MunicipalServicesApp
 {
     public partial class Form1 : Form
@@ -7,19 +10,25 @@ namespace MunicipalServicesApp
             InitializeComponent();
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
+        // Opens the working core module we just built
         private void btnReportIssues_Click(object sender, EventArgs e)
         {
-            // Create an instance of your new reporting window
-            ReportIssuesForm reportingWindow = new ReportIssuesForm();
-
-            // Display the reporting window to the user
-            reportingWindow.Show();
+            ReportIssuesForm reportWindow = new ReportIssuesForm();
+            reportWindow.ShowDialog(); // ShowDialog prevents clicking the main menu while open
         }
 
+        // Opens the upcoming Local Events placeholder module
+        private void btnLocalEvents_Click(object sender, EventArgs e)
+        {
+            LocalEventsForm eventsWindow = new LocalEventsForm();
+            eventsWindow.ShowDialog();
+        }
+
+        // Opens the upcoming Service Status tracker module
+        private void btnServiceStatus_Click(object sender, EventArgs e)
+        {
+            ServiceStatusForm statusWindow = new ServiceStatusForm();
+            statusWindow.ShowDialog();
+        }
     }
 }
