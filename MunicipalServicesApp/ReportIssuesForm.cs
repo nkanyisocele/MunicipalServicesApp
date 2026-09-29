@@ -22,7 +22,7 @@ namespace MunicipalServicesApp
         private List<LocalIssue> SavedIssuesList = new List<LocalIssue>();
         private string attachedFilePath = "";
 
-        public ReportIssuesForm()
+        public ReportIssuesForm(EventRegistry sharedRegistry)
         {
             InitializeComponent();
             SetupDropdownItems();

@@ -52,7 +52,7 @@
             btnReportIssues.TabIndex = 1;
             btnReportIssues.Text = "Report an Issue";
             btnReportIssues.UseVisualStyleBackColor = true;
-            btnReportIssues.Click += btnReportIssues_Click;
+            btnReportIssues.Click += btnReportIssue_Click;
             // 
             // btnLocalEvents
             // 
@@ -72,7 +72,7 @@
             btnServiceStatus.TabIndex = 3;
             btnServiceStatus.Text = "Check Service Status";
             btnServiceStatus.UseVisualStyleBackColor = true;
-            btnServiceStatus.Click += btnServiceStatus_Click;
+            btnServiceStatus.Click += btnCheckService_Click;
             // 
             // Form1
             // 

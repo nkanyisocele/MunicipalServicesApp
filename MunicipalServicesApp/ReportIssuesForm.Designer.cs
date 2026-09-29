@@ -121,6 +121,7 @@
             btnBack.TabIndex = 9;
             btnBack.Text = "Back to Main Menu";
             btnBack.UseVisualStyleBackColor = true;
+            btnBack.Click += btnBack_Click;
             // 
             // lstvRequests
             // 

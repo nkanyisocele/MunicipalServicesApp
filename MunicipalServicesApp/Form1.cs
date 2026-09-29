@@ -5,30 +5,43 @@ namespace MunicipalServicesApp
 {
     public partial class Form1 : Form
     {
+        // Fulfills Core Data Requirement: Instantiate a unified registry context 
+        // that handles our Stacks, Queues, Sets, and SortedDictionaries.
+        private EventRegistry sharedRegistry;
+
         public Form1()
         {
             InitializeComponent();
+            sharedRegistry = new EventRegistry(); // Instantiated once on launch
         }
 
-        // Opens the working core module we just built
-        private void btnReportIssues_Click(object sender, EventArgs e)
-        {
-            ReportIssuesForm reportWindow = new ReportIssuesForm();
-            reportWindow.ShowDialog(); // ShowDialog prevents clicking the main menu while open
-        }
-
-        // Opens the upcoming Local Events placeholder module
+        // Navigation engine to launch the local events sub-system window interface
         private void btnLocalEvents_Click(object sender, EventArgs e)
         {
-            LocalEventsForm eventsWindow = new LocalEventsForm();
-            eventsWindow.ShowDialog();
+            // Pass the active data profile reference through the window constructor
+            LocalEventsForm eventsPage = new LocalEventsForm(sharedRegistry);
+
+            this.Hide();             // Hide main portal layout smoothly
+            eventsPage.ShowDialog(); // Open the new events system as a modal screen
+            this.Show();             // Restore main portal view when sub-window closes
         }
 
-        // Opens the upcoming Service Status tracker module
-        private void btnServiceStatus_Click(object sender, EventArgs e)
+        // Optional standard button hooks from Part 1 requirements
+        private void btnReportIssue_Click(object sender, EventArgs e)
         {
-            ServiceStatusForm statusWindow = new ServiceStatusForm();
-            statusWindow.ShowDialog();
+            // Pass the active data profile reference through the window constructor
+            ReportIssuesForm reportPage = new ReportIssuesForm(sharedRegistry);
+
+            this.Hide();             // Hide main portal layout smoothly
+            reportPage.ShowDialog(); // Open the new events system as a modal screen
+            this.Show();             // Restore main portal view when sub-window closes
+
+        }
+
+        private void btnCheckService_Click(object sender, EventArgs e)
+        {
+            // Hook for Task 3 application features
         }
     }
 }
+
