@@ -1,25 +1,78 @@
-# Application Documentation: Municipal Services Portal
+========================================================================
+                  MUNICIPAL SERVICES PORTAL — PART 2
+========================================================================
 
-## 1. Technical Framework & System Requirements
-- **Development Environment:** Microsoft Visual Studio 2022
-- **Language & Framework:** C# / .NET Framework 4.7.2+
-- **Application Architecture:** Windows Forms Desktop UI 
+Welcome to the Municipal Services Portal. This desktop application is 
+built using C# and Windows Forms in Visual Studio 2022. It helps South 
+African citizens report municipal issues and stay updated with local 
+events and announcements.
 
-## 2. Compilation & Setup Instructions
-1. Extract the project ZIP folder onto a local directory.
-2. Launch Visual Studio and select "Open a project or solution".
-3. Navigate into your workspace and select the `MunicipalServicesApp.sln` solution file.
-4. Ensure the build configuration dropdown at the top is set to `Debug` and `Any CPU`.
-5. Press `F5` or click the green 'Start' button to automatically restore dependencies, compile packages, and launch the application interface.
+------------------------------------------------------------------------
+1. CORE FEATURES
+------------------------------------------------------------------------
+* Report Issues (Part 1): 
+  Citizens can log service requests, choose categories like Water & 
+  Sanitation, add descriptions, and upload documents.
 
-## 3. Comprehensive End-User Guide
-### Opening the Application
-Upon startup, the user is presented with a centralized "Municipal Services Portal" dashboard.
+* Urgent Announcements (New): 
+  A live bulletin bar at the top displays critical municipal alerts 
+  (such as burst pipes or traffic diversions) instantly.
 
-### Logging a Infrastructure Issue
-1. Click the **Report an Issue** button to access the reporting canvas.
-2. Enter the absolute physical address of the infrastructural fault inside the **Location / Address** text block.
-3. Click the **Category** dropdown box to choose the appropriate municipal department (e.g., Water & Sanitation, Electricity).
-4. Provide technical observations regarding the problem within the **Description** box.
-5. Click **Attach Image/Document** to load an attachment from local storage.
-6. Click **Submit Issue** to validate form contents, commit data to the backend storage tracking engine, and automatically register a unique tracking sequence on the live dashboard pane.
+* Local Events Calendar (New): 
+  Displays scheduled community events and maintenance notices in a 
+  clear table automatically sorted by date.
+
+* Search & Filter System (New): 
+  Users can filter the event timeline by specific categories or 
+  exact calendar dates.
+
+* Smart Recommendation Engine (New): 
+  The system tracks search history patterns and automatically suggests 
+  upcoming events tailored to user interests.
+
+
+------------------------------------------------------------------------
+2. DATA STRUCTURES IMPLEMENTED
+------------------------------------------------------------------------
+To maximize performance, this application relies on specific collection 
+components from the .NET Framework:
+
+* SortedDictionary<DateTime, List<LocalEvent>>
+  Purpose: Automatically organizes all municipal events chronologically 
+  by date.
+
+* Queue<LocalEvent>
+  Purpose: Handles flash emergency notifications using a strict 
+  First-In, First-Out (FIFO) pipeline to show alerts in sequence.
+
+* HashSet<string>
+  Purpose: Filters out duplicates instantly to create a unique list 
+  of categories for the search dropdown menus.
+
+
+------------------------------------------------------------------------
+3. HOW TO RUN THE PROJECT
+------------------------------------------------------------------------
+1. Open Visual Studio 2022.
+2. Select "Open a project or solution" and choose the 
+   'MunicipalServicesApp.sln' file.
+3. Press Ctrl + Shift + B to build and compile the project files.
+4. Press F5 or click the green "Start" play arrow at the top of the 
+   interface to launch the active desktop application.
+5. Click the "Local Events And Announcements" button on the main 
+   dashboard menu to explore the Part 2 features.
+
+
+------------------------------------------------------------------------
+4. ACADEMIC REFERENCES 
+------------------------------------------------------------------------
+Goodrich, M.T., Tamassia, R. & Goldwasser, M.H. 2014. Data Structures 
+and Algorithms in Java. 6th ed. Hoboken: John Wiley & Sons.
+
+Malik, D.S. 2011. C++ Programming: From Problem Analysis to Program 
+Design. 5th ed. Boston: Cengage Learning.
+
+Schildt, H. 2022. C# 12.0: The Complete Reference. New York: 
+McGraw-Hill.
+
+========================================================================
