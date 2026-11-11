@@ -92,7 +92,7 @@
             lstRecommendations.Name = "lstRecommendations";
             lstRecommendations.Size = new Size(202, 94);
             lstRecommendations.TabIndex = 7;
-            lstRecommendations.SelectedIndexChanged += lstRecommendations_SelectedIndexChanged;
+            //lstRecommendations.SelectedIndexChanged += lstRecommendations_SelectedIndexChanged;
             // 
             // lstAnnouncements
             // 
@@ -110,7 +110,7 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(285, 152);
             dataGridView1.TabIndex = 8;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            //dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // btnBack
             // 

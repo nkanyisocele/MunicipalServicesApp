@@ -40,7 +40,15 @@ namespace MunicipalServicesApp
 
         private void btnCheckService_Click(object sender, EventArgs e)
         {
-            // Hook for Task 3 application features
+            this.Hide();
+
+            using (TrackStatusForm statusForm = new TrackStatusForm())
+            {
+                statusForm.ShowDialog();
+            }
+
+            this.Show();
+
         }
     }
 }

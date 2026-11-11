@@ -89,9 +89,27 @@ namespace MunicipalServicesApp
                 Description = rtxtDescription.Text.Trim(),
                 FilePath = attachedFilePath,
                 Status = "Logged" // Default starting step for progress tracking
-            };
+            };        
 
             SavedIssuesList.Add(newIssue);
+
+            // Push new issue into Part 3 DataStore (BST, Max-Heap, and Global List)
+            int newId = 1001 + DataStore.AllRequests.Count;
+            int priority = cmbCategory.SelectedItem?.ToString() == "Water & Sanitation" ? 8 : 5;
+            string zone = string.IsNullOrWhiteSpace(txtLocation.Text) ? "Ward 1 (Central)" : txtLocation.Text.Trim();
+
+            var newRequest = new MunicipalServicesApp.Structures.RequestNode(
+                newId,
+                rtxtDescription.Text.Trim(),
+                cmbCategory.SelectedItem?.ToString() ?? "Water & Sanitation",
+                "Logged",
+                zone,
+                priority
+            );
+
+            DataStore.RequestTree.Insert(newRequest.RequestId, newRequest.Description, newRequest.Category, newRequest.Status, newRequest.Zone, newRequest.Priority);
+            DataStore.RequestHeap.Insert(newRequest);
+            DataStore.AllRequests.Add(newRequest);
 
             // Instantly update the visual dashboard
             UpdateDashboardUI();
@@ -101,6 +119,8 @@ namespace MunicipalServicesApp
 
             // Reset the fields for the next entry
             ClearFormInputs();
+
+  
         }
 
         // Refreshes the display box with the contents of our data structure list
